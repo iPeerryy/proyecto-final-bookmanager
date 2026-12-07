@@ -1,0 +1,144 @@
+/* =====================================================================
+   BookManager · Plantilla de dashboard sobre Bootstrap 5
+   (estructura inspirada en SB Admin: sidebar + topbar + contenido)
+   ===================================================================== */
+
+:root {
+    --bm-primary: #3b5bdb;
+    --bm-primary-dark: #2b44a8;
+    --bm-sidebar-width: 240px;
+    --bm-sidebar-collapsed: 76px;
+    --bm-bg: #f4f6fb;
+}
+
+body {
+    background: var(--bm-bg);
+    font-size: .95rem;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+    width: var(--bm-sidebar-width);
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bm-primary) 0%, var(--bm-primary-dark) 100%);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: width .2s ease;
+    z-index: 1030;
+}
+
+.sidebar-brand {
+    color: #fff;
+    padding: 1.25rem 1.25rem .75rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: .02em;
+    white-space: nowrap;
+}
+.sidebar-brand:hover { color: #fff; }
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: .6rem;
+    background: rgba(255, 255, 255, .18);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.sidebar-divider {
+    border-color: rgba(255, 255, 255, .25);
+    margin: .5rem 1rem;
+}
+
+.sidebar-heading {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: rgba(255, 255, 255, .6);
+    padding: .5rem 1.25rem;
+    white-space: nowrap;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, .8);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem 1.25rem;
+    margin: .1rem .6rem;
+    border-radius: .5rem;
+    white-space: nowrap;
+}
+.sidebar .nav-link i { font-size: 1.1rem; width: 1.25rem; text-align: center; }
+.sidebar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.sidebar .nav-link.active { color: var(--bm-primary-dark); background: #fff; font-weight: 600; }
+
+.sidebar-footer {
+    padding: 1rem 1.25rem;
+    color: rgba(255, 255, 255, .6);
+    white-space: nowrap;
+}
+
+/* Sidebar contraído (escritorio) */
+.sidebar-collapsed .sidebar { width: var(--bm-sidebar-collapsed); }
+.sidebar-collapsed .sidebar .brand-text,
+.sidebar-collapsed .sidebar .nav-link span,
+.sidebar-collapsed .sidebar .sidebar-heading,
+.sidebar-collapsed .sidebar .sidebar-footer { display: none; }
+.sidebar-collapsed .sidebar .nav-link { justify-content: center; padding: .7rem 0; }
+.sidebar-collapsed .sidebar-brand { justify-content: center; padding-inline: 0; }
+
+/* Móvil: el sidebar se superpone */
+@media (max-width: 767.98px) {
+    .sidebar {
+        position: fixed;
+        left: calc(-1 * var(--bm-sidebar-width));
+        transition: left .2s ease;
+    }
+    .sidebar-open .sidebar { left: 0; box-shadow: 0 0 2rem rgba(0, 0, 0, .3); }
+    .sidebar-collapsed .sidebar { width: var(--bm-sidebar-width); }
+}
+
+/* ---------------- Contenido ---------------- */
+.main { min-width: 0; }
+
+.topbar { min-height: 3.75rem; position: sticky; top: 0; z-index: 1020; }
+
+.page-header h1 { font-size: 1.5rem; font-weight: 600; margin: 0; }
+
+.card { border: 0; border-radius: .75rem; box-shadow: 0 .125rem .5rem rgba(30, 41, 80, .06); }
+.card-header { background: #fff; border-bottom: 1px solid #eef0f6; font-weight: 600; border-radius: .75rem .75rem 0 0 !important; }
+
+/* Tarjetas de estadísticas */
+.stat-card { border-left: .3rem solid var(--accent, var(--bm-primary)); }
+.stat-card .stat-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent, var(--bm-primary)); }
+.stat-card .stat-value { font-size: 1.6rem; font-weight: 700; color: #343a40; }
+.stat-card .stat-icon { font-size: 2.2rem; color: #dee2e6; }
+
+/* Tablas */
+.table thead th {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6c757d;
+    background: #f8f9fc;
+    border-bottom-width: 1px;
+    white-space: nowrap;
+}
+.table td { vertical-align: middle; }
+.table .actions { white-space: nowrap; width: 1%; }
+.titulo-cell { max-width: 22rem; }
+
+/* Formularios */
+.form-label { font-weight: 500; font-size: .875rem; }
+.form-label .req { color: #dc3545; }
+
+.btn-primary { --bs-btn-bg: var(--bm-primary); --bs-btn-border-color: var(--bm-primary); --bs-btn-hover-bg: var(--bm-primary-dark); --bs-btn-hover-border-color: var(--bm-primary-dark); }
+
+.footer { margin-top: auto; }

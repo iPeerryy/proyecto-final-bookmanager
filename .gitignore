@@ -1,0 +1,8 @@
+# Credenciales reales: nunca al repositorio (usar config/config.example.php como plantilla)
+config/config.php
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
